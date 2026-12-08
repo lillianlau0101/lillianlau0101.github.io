@@ -43,7 +43,8 @@
     .eyebrow { font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
     h1 { font: 500 clamp(3.2rem, 7.5vw, 5.6rem)/1 var(--serif); margin: 1rem 0 1.6rem; letter-spacing: -.01em; }
     h1 em { font-style: italic; color: var(--gold); }
-    .lede { font-size: 1.12rem; max-width: 30rem; color: var(--soft); }
+    .lede { font-size: 1.04rem; max-width: 32rem; color: var(--soft); }
+    .lede p + p { margin-top: .9rem; }
     .lede strong { color: var(--ink); font-weight: 500; }
     .socials { display: flex; gap: .7rem; margin-top: 2rem; flex-wrap: wrap; }
     .socials a {
@@ -78,7 +79,7 @@
     .panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1.8rem 2rem; }
 
     /* About */
-    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 2rem; margin-top: 1.6rem; }
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2rem; margin-top: 1.6rem; }
     .item { padding: .9rem 0; border-bottom: 1px solid var(--line); }
     .item:first-child, .item:nth-child(2) { border-top: 1px solid var(--line); }
     .item small { display: block; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
@@ -134,6 +135,8 @@
       .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 3rem; }
       .portrait { order: -1; width: min(62%, 240px); }
       .head { grid-template-columns: 1fr; gap: 1.5rem; }
+      .facts { grid-template-columns: 1fr; }
+      .item:nth-child(2) { border-top: 0; }
       .panel { padding: 1.5rem 1.3rem; }
       .homes { flex-direction: column; gap: 1.4rem; }
       .home { padding: 0 0 0 2rem; }
@@ -163,25 +166,30 @@
     <div class="hero">
       <div>
         <h1>Hello, I'm <em>Lillian</em>.</h1>
-        <p class="lede">
-          I've spent my career at <strong>a global systematic quant firm</strong>, and these days I'm
-          learning everything I can about <strong>AI</strong>. If you work on models, I would
-          love to learn from you, and I'm always glad to share what I've seen of markets in return.
-        </p>
+        <div class="lede">
+          <p>
+            My career has taken me through the world of <strong>global systematic trading</strong>,
+            from U.S. markets to a growing focus on China.
+          </p>
+          <p>
+            Now, with <strong>AI and LLMs</strong> changing just about everything, I'm on a journey to
+            understand what's coming next. I'm particularly interested in meeting people building at
+            the frontier of AI and learning from those who see the world differently.
+          </p>
+          <p>
+            I love thoughtful conversations, exchanging ideas, sharing what I've learned about markets,
+            and meeting genuinely interesting people. The best things often start with a good conversation.
+          </p>
+        </div>
         <div class="socials">
-          <!-- TODO: put your real profile links here -->
-          <!-- HIDDEN until you have the link:
-<a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">
+          <a href="https://www.linkedin.com/in/lillianl" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
             LinkedIn
           </a>
-          -->
-          <!-- HIDDEN until you have the link:
-<a href="https://x.com/YOUR-HANDLE" target="_blank" rel="noopener">
+          <a href="https://x.com/lillianliao" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5L9 12.9 0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg>
             Twitter
           </a>
-          -->
           <a href="https://github.com/lillianlau0101" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.2.7.82.58A12 12 0 0 0 12 .3"/></svg>
             GitHub
@@ -205,14 +213,20 @@
         <div class="body">
           <p>
             After studying at <strong>NYU</strong> and <strong>Columbia</strong>, I joined
-            <strong>a global systematic quant firm</strong> on the business side. It taught me how trading
-            strategies and market infrastructure fit together, and it's where I first became
-            interested in crypto.
+            <strong>a global systematic trading firm</strong>, working on the business side of the industry.
+            Over the years, I've gained a front-row view of how trading strategies, technology, and market
+            infrastructure come together: first through the lens of U.S. markets, and increasingly with a
+            focus on China.
           </p>
           <p>
-            Now I'm learning AI hands-on: building small agents for my own work and studying how
-            language models are trained, one piece at a time. I'm still a beginner here, so I ask
-            a lot of questions, and I'm grateful to everyone who takes the time to answer them.
+            These days, I'm diving into AI hands-on: building small agents to improve my own workflows,
+            exploring how LLMs are trained, and trying to understand how this technology is reshaping
+            industries, one piece at a time.
+          </p>
+          <p>
+            I'm still learning, and I ask a lot of questions. I genuinely enjoy exchanging ideas, learning
+            from people who are much further along, and sharing what I've learned about financial markets
+            in return. Always happy to meet curious minds and make interesting friends along the way.
           </p>
           <div class="facts">
             <div class="item"><small>Education</small><b>NYU · Columbia</b></div>
