@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lillian Liao</title>
+  <meta name="description" content="Lillian Liao: quant finance, learning AI, travel, and always glad to talk." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f7f2ea;
+      --paper-2: #efe7da;
+      --ink: #14232e;
+      --soft: #5d6870;
+      --gold: #b8924a;
+      --line: rgba(20, 35, 46, .14);
+      --serif: "Cormorant Garamond", Georgia, serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font: 300 17px/1.75 "Inter", system-ui, sans-serif; }
+    a { color: inherit; text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat; transition: color .2s; }
+    a:hover { color: var(--gold); }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- top menu ---------- */
+    .menu {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247, 242, 234, .88); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .menu .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+    .menu .sig { font: italic 500 1.35rem var(--serif); background: none; }
+    .menu nav { display: flex; gap: 1.5rem; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; }
+    .menu nav a { background-size: 0 1px; }
+    .menu nav a:hover { background-size: 100% 1px; color: var(--ink); }
+
+    /* ---------- hero ---------- */
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: center; padding: 5rem 0 4.5rem; }
+    .eyebrow { font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+    h1 { font: 500 clamp(3.2rem, 7.5vw, 5.6rem)/1 var(--serif); margin: 1rem 0 1.6rem; letter-spacing: -.01em; }
+    h1 em { font-style: italic; color: var(--gold); }
+    .lede { font-size: 1.12rem; max-width: 30rem; color: var(--soft); }
+    .lede strong { color: var(--ink); font-weight: 500; }
+    .socials { display: flex; gap: .7rem; margin-top: 2rem; flex-wrap: wrap; }
+    .socials a {
+      display: inline-flex; align-items: center; gap: .5rem; background: none;
+      padding: .5rem 1rem; border: 1px solid var(--ink); border-radius: 999px;
+      font-size: .8rem; letter-spacing: .06em; transition: background .2s, color .2s;
+    }
+    .socials a:hover { background: var(--ink); color: var(--paper); }
+    .socials svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .portrait { position: relative; justify-self: center; width: min(100%, 360px); }
+    .portrait .frame {
+      aspect-ratio: 3 / 4; border-radius: 999px 999px 8px 8px; overflow: hidden;
+      background: var(--paper-2); display: grid; place-items: center;
+      box-shadow: 0 30px 60px -30px rgba(20, 35, 46, .45);
+    }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .portrait .empty { text-align: center; color: var(--soft); font-size: .85rem; padding: 2rem; }
+    .portrait .empty b { display: block; font: italic 500 1.6rem var(--serif); color: var(--ink); margin-bottom: .3rem; }
+    .portrait::before {          /* gold arch outline offset behind the photo */
+      content: ""; position: absolute; inset: 18px -18px -18px 18px; z-index: -1;
+      border: 1px solid var(--gold); border-radius: 999px 999px 8px 8px;
+    }
+
+    /* ---------- sections ---------- */
+    section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+    .head { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; }
+    h2 { font: 500 2.4rem/1.1 var(--serif); }
+    h2 small { display: block; font: 400 .72rem "Inter"; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: .7rem; }
+    .body p + p { margin-top: 1rem; }
+    .body strong { font-weight: 500; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1.8rem 2rem; }
+
+    /* About */
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 2rem; margin-top: 1.6rem; }
+    .item { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+    .item:first-child, .item:nth-child(2) { border-top: 1px solid var(--line); }
+    .item small { display: block; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
+    .item b { font-weight: 500; }
+
+    /* Curious */
+    .qs { display: grid; gap: 0; }
+    .q { display: grid; grid-template-columns: 3.2rem 1fr; gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+    .q:first-child { border-top: 1px solid var(--line); }
+    .q .n { font: italic 500 1.9rem/1 var(--serif); color: var(--gold); }
+    .q b { display: block; font: 500 1.4rem/1.3 var(--serif); margin-bottom: .3rem; }
+    .q p { color: var(--soft); font-size: .95rem; }
+
+
+    /* Homes */
+    .homes { display: flex; align-items: flex-start; }
+    .home { flex: 1; position: relative; padding-top: 2rem; }
+    .home::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; border-top: 1px dashed var(--gold); }
+    .home:last-child::before { right: auto; width: 0; }
+    .home::after { content: ""; position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 1px solid var(--gold); }
+    .home.now::after { background: var(--gold); box-shadow: 0 0 0 6px rgba(184, 146, 74, .18); }
+    .home b { font: 500 1.6rem var(--serif); display: block; }
+    .home span { color: var(--soft); font-size: .85rem; }
+
+    /* Travel gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.6rem; }
+    .shot .ph { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 6px 6px; background: var(--paper-2); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .shot:hover img { transform: scale(1.04); }
+    .shot figcaption { text-align: center; padding-top: .7rem; line-height: 1.3; }
+    .shot figcaption b { display: block; font: 500 1.25rem var(--serif); }
+    .shot figcaption small { color: var(--soft); font-size: .82rem; font-style: italic; }
+    .gallery-empty { color: var(--soft); text-align: center; }
+    .gallery-empty b { display: block; font: italic 500 1.5rem var(--serif); color: var(--ink); }
+
+    /* Misc */
+    .misc h3 { font: 500 1.45rem var(--serif); margin: 2rem 0 .5rem; }
+    .misc h3:first-child { margin-top: 0; }
+    /* gold highlight = something you still need to fill in; delete the span once it's real text */
+    .fill { background: rgba(184, 146, 74, .16); border-bottom: 1px dashed var(--gold); padding: 0 .25em; border-radius: 3px; color: #7a5d24; font-style: italic; }
+
+    footer { text-align: center; padding: 3rem 0 3.5rem; color: var(--soft); font-size: .8rem; border-top: 1px solid var(--line); }
+    footer .sig { font: italic 500 1.8rem var(--serif); color: var(--ink); display: block; margin-bottom: .3rem; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+
+    /* ---------- phone ---------- */
+    @media (max-width: 760px) {
+      .menu nav { gap: .9rem; font-size: .66rem; }
+      .menu nav a.hide-sm { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 3rem; }
+      .portrait { order: -1; width: min(62%, 240px); }
+      .head { grid-template-columns: 1fr; gap: 1.5rem; }
+      .panel { padding: 1.5rem 1.3rem; }
+      .homes { flex-direction: column; gap: 1.4rem; }
+      .home { padding: 0 0 0 2rem; }
+      .home::before { top: 15px; bottom: -1.6rem; left: 7px; right: auto; border-top: 0; border-left: 1px dashed var(--gold); }
+      .home:last-child::before { display: none; }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu">
+    <div class="wrap">
+      <a class="sig" href="#top">Lillian</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#curious" class="hide-sm">Curious</a>
+        <a href="#travel">Travel</a>
+        <a href="#misc" class="hide-sm">Misc</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap" id="top">
+
+    <!-- ================= HERO ================= -->
+    <div class="hero">
+      <div>
+        <h1>Hello, I'm <em>Lillian</em>.</h1>
+        <p class="lede">
+          I've spent my career at <strong>a global systematic quant firm</strong>, and these days I'm
+          learning everything I can about <strong>AI</strong>. If you work on models, I would
+          love to learn from you, and I'm always glad to share what I've seen of markets in return.
+        </p>
+        <div class="socials">
+          <!-- TODO: put your real profile links here -->
+          <!-- HIDDEN until you have the link:
+<a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          -->
+          <!-- HIDDEN until you have the link:
+<a href="https://x.com/YOUR-HANDLE" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5L9 12.9 0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg>
+            Twitter
+          </a>
+          -->
+          <a href="https://github.com/lillianlau0101" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.2.7.82.58A12 12 0 0 0 12 .3"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Photo: save your photo as homepage/photo.jpg (a portrait/vertical photo works best) -->
+      <div class="portrait">
+        <div class="frame">
+          <img src="photo.jpg" alt="Lillian Liao"
+               onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'empty',innerHTML:'<b>Your photo</b>save it as photo.jpg<br>in the homepage folder'}))" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="reveal">
+      <div class="head">
+        <h2><small>01</small>A little about me</h2>
+        <div class="body">
+          <p>
+            After studying at <strong>NYU</strong> and <strong>Columbia</strong>, I joined
+            <strong>a global systematic quant firm</strong> on the business side. It taught me how trading
+            strategies and market infrastructure fit together, and it's where I first became
+            interested in crypto.
+          </p>
+          <p>
+            Now I'm learning AI hands-on: building small agents for my own work and studying how
+            language models are trained, one piece at a time. I'm still a beginner here, so I ask
+            a lot of questions, and I'm grateful to everyone who takes the time to answer them.
+          </p>
+          <div class="facts">
+            <div class="item"><small>Education</small><b>NYU · Columbia</b></div>
+            <div class="item"><small>Work</small><b>Tower Research Capital</b>, Business Management</div>
+            <div class="item"><small>On the side</small><b>AI agents</b>, and learning how LLMs work</div>
+            <div class="item"><small>Languages</small><b>English · 中文</b>, some Korean, learning French</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CURIOUS ================= -->
+    <section id="curious" class="reveal">
+      <div class="head">
+        <h2><small>02</small>Things I'm curious about</h2>
+        <div class="body qs">
+          <div class="q">
+            <span class="n">i.</span>
+            <div><b>Where should I travel next, for meaning?</b>
+              <p>I've seen a lot of places by now. What I look for next is a trip that changes how
+                 I see things, not just another stamp in my passport.</p></div>
+          </div>
+          <div class="q">
+            <span class="n">ii.</span>
+            <div><b>What's the next book I should read?</b>
+              <p>I'm always searching for it. If a book changed the way you think, I would love to
+                 know which one.</p></div>
+          </div>
+          <div class="q">
+            <span class="n">iii.</span>
+            <div><b>How fast are LLMs really evolving?</b>
+              <p>Every few months the models feel noticeably smarter. I'd like to understand how much
+                 of that is real progress, and what is still out of reach.</p></div>
+          </div>
+          <div class="q">
+            <span class="n">iv.</span>
+            <div><b>Why are AI researchers starting to socialise like finance people?</b>
+              <p>Dinners, conferences, a lot of networking. Coming from finance, it all looks rather
+                 familiar, and I'm curious what's behind it.</p></div>
+          </div>
+          <p style="margin-top:1.2rem;color:var(--soft)">If you have thoughts on any of these, I would be delighted to hear them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOMES ================= -->
+    <section id="homes" class="reveal">
+      <div class="head">
+        <h2><small>03</small>Places I've called home</h2>
+        <div class="body">
+          <div class="homes">
+            <div class="home"><b>Chengdu</b><span>Sichuan · where I grew up</span></div>
+            <div class="home"><b>New York</b><span>high school, college, master's &amp; work</span></div>
+            <div class="home now"><b>Shanghai</b><span>now</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRAVEL ================= -->
+    <section id="travel" class="reveal">
+      <div class="head">
+        <h2><small>04</small>Travels</h2>
+        <div class="body">
+          <p>
+            Travel is my great love. I started exploring the world on my own back in high school,
+            and I've kept going ever since, through many countries, mostly solo.
+          </p>
+          <p>
+            Travelling alone taught me to feel at home with strangers, unfamiliar food and the
+            occasional wrong turn. Some of my favourite memories began with getting a little lost.
+          </p>
+          <div class="gallery" id="gallery" style="margin-top:2rem"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MISC ================= -->
+    <section id="misc" class="reveal">
+      <div class="head">
+        <h2><small>05</small>Misc</h2>
+        <div class="body misc">
+          <h3>Books &amp; podcasts</h3>
+          <p>
+            It's always a good day when I find the next book to read or the next podcast to listen
+            to. Recommendations are warmly welcome.
+          </p>
+
+          <h3>Building my online presence</h3>
+          <p>
+            I'm trying to build my social profile, and honestly, I'm still figuring out how. If
+            you've done it well, I would love to learn from you.
+          </p>
+
+          <h3>Staying fit</h3>
+          <p>
+            I try to stay active, and I play <strong>golf</strong> and <strong>tennis</strong>.
+            I'm always happy to find a partner for a round or a match.
+          </p>
+
+          <h3>Food</h3>
+          <p>
+            Having grown up in Chengdu, I love <strong>spicy food</strong>. The spicier, the better,
+            so if you know a great spicy restaurant, please tell me.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="sig">Thank you for visiting</span>
+    © <span id="year"></span> Lillian Liao
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---- travel photos ----
+       Put your photos in the homepage/photos folder, then list them here:
+       file name, place, and a short line about the trip. */
+    const trips = [
+      // { file: 'kyoto.jpg', place: 'Kyoto, Japan', line: 'temples at seven in the morning' },
+    ];
+    const g = document.getElementById('gallery');
+    if (!trips.length) {
+      g.outerHTML = '<div class="panel gallery-empty"><b>Photographs coming soon</b>I\'m still choosing my favourites.</div>';
+    } else {
+      trips.forEach(t => {
+        const f = document.createElement('figure');
+        f.className = 'shot';
+        f.innerHTML = `<div class="ph"><img loading="lazy" src="photos/${t.file}" alt="${t.place}"></div>
+                       <figcaption><b>${t.place}</b><small>${t.line}</small></figcaption>`;
+        f.querySelector('img').onerror = () => f.remove();
+        g.appendChild(f);
+      });
+    }
+
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
